@@ -179,8 +179,8 @@ Use the branch that matches your bench:
 
 ```bash
 cd ~/frappe-bench
-bench get-app erpnext --branch version-15      # if not installed yet
-bench get-app https://github.com/usama425/LoanLedger --branch version-15
+bench get-app erpnext --branch version-14      # if not installed yet
+bench get-app https://github.com/usama425/LoanLedger --branch version-14
 
 bench --site your-site.local install-app erpnext loan_ledger
 bench --site your-site.local migrate
