@@ -56,7 +56,7 @@ loan_ledger.pill = (text, color) => {
 loan_ledger.indicator = (status, field = "status") => [__(status), loan_ledger.COLORS[status] || "gray", `${field},=,${status}`];
 
 loan_ledger.link = (doctype, name, label) =>
-	`<a href="/desk/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${loan_ledger.e(label || name)}</a>`;
+	`<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${loan_ledger.e(label || name)}</a>`;
 
 loan_ledger.money = (value, currency) => format_currency(flt(value), currency);
 

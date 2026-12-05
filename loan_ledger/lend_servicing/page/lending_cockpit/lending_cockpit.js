@@ -37,14 +37,14 @@ loan_ledger.Cockpit = class Cockpit {
 		const risk = (v, warn, bad) => (v > bad ? "red" : v > warn ? "orange" : "green");
 		this.$root.html(`
 			<div class="ll-kpis">
-				${kpi(__("Active loans"), k.loans, "blue", "/desk/lend-loan?status=Active")}
+				${kpi(__("Active loans"), k.loans, "blue", "/app/lend-loan?status=Active")}
 				${kpi(__("Borrowers"), k.borrowers, "")}
 				${kpi(__("Outstanding"), money(k.outstanding), "blue")}
-				${kpi(__("Overdue"), money(k.overdue), flt(k.overdue) ? "orange" : "green", "/desk/collections-queue")}
+				${kpi(__("Overdue"), money(k.overdue), flt(k.overdue) ? "orange" : "green", "/app/collections-queue")}
 				${kpi(__("PAR 1"), loan_ledger.pct(k.par1), risk(k.par1, 5, 10))}
 				${kpi(__("PAR 30"), loan_ledger.pct(k.par30), risk(k.par30, 3, 5))}
 				${kpi(__("PAR 90"), loan_ledger.pct(k.par90), risk(k.par90, 1, 3))}
-				${kpi(__("NPA ratio"), loan_ledger.pct(k.npa_ratio), risk(k.npa_ratio, 2, 5), "/desk/lend-loan?is_npa=1")}
+				${kpi(__("NPA ratio"), loan_ledger.pct(k.npa_ratio), risk(k.npa_ratio, 2, 5), "/app/lend-loan?is_npa=1")}
 				${kpi(__("Provision held"), money(k.provision), "")}
 				${kpi(__("Provision cover"), k.provision_cover == null ? "—" : loan_ledger.pct(k.provision_cover), "")}
 				${kpi(__("Collected of due, 12 months"), loan_ledger.pct(k.collection_rate_12m), k.collection_rate_12m == null ? "" : risk(100 - k.collection_rate_12m, 3, 8))}

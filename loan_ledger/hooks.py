@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "loan_ledger",
 		"logo": "/assets/loan_ledger/images/loanledger-logo.svg",
 		"title": "LoanLedger",
-		"route": "/desk/loanledger",
+		"route": "/app/loanledger",
 		"has_permission": "loan_ledger.utils.roles.has_app_permission",
 	}
 ]

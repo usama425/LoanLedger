@@ -133,7 +133,7 @@ def daily_digest(figures: dict) -> bool:
 		users_with_roles((MANAGER,)),
 		_("Lending digest"),
 		"lend_digest",
-		{"f": figures, "link": get_url("/desk/loanledger")},
+		{"f": figures, "link": get_url("/app/loanledger")},
 	)
 
 
