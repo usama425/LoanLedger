@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "loan",
+  "borrower_name",
+  "instalment",
+  "due_date",
+  "amount",
+  "row_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "loan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Loan",
+   "options": "Lend Loan",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Borrower"
+  },
+  {
+   "fieldname": "instalment",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Instalment"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "fieldname": "row_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Instalment Row"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Servicing",
+ "name": "Lend Accrual Entry",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

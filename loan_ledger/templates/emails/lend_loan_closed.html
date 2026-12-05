@@ -1,0 +1,6 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(loan.borrower_name|e) }}</p>
+	<p>{{ _("Congratulations: loan {0} is fully repaid. Your no dues certificate is attached, and any security pledged for the loan is released.").format(loan.name) }}</p>
+	<p>{{ _("A good repayment record helps your next application. We would be glad to lend to you again.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ site_url }}/apply-loan" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Apply again") }}</a></p>
+</div>

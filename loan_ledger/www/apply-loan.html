@@ -1,0 +1,128 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ll-web">
+	<h1>{{ _("Apply for a Loan") }}</h1>
+	{% if intro %}<div class="ll-box ll-box--notice">{{ intro }}</div>{% endif %}
+	{% if not open %}
+	<div class="ll-box">{{ _("Online applications are closed at the moment. Please visit one of our branches.") }}</div>
+	{% elif profile.exists and profile.status != "Active" %}
+	<div class="ll-box ll-box--warn">{{ _("Please contact us about your account before applying.") }}</div>
+	{% elif not products %}
+	<div class="ll-box">{{ _("No loan products are offered at the moment.") }}</div>
+	{% else %}
+	{%- set locked = profile.exists and profile.kyc_status == "Verified" -%}
+	<form class="ll-apply ll-form">
+		<div class="ll-box">
+			<h3>{{ _("About you") }}</h3>
+			<div class="ll-form-grid">
+				<div class="form-group"><label>{{ _("Applying as") }}</label><select class="form-control" name="borrower_type">
+					{% for t in ["Individual", "Business"] %}<option value="{{ t }}" {% if profile.borrower_type == t %}selected{% endif %}>{{ _(t) }}</option>{% endfor %}</select></div>
+				<div class="form-group"><label>{{ _("Full name / business name") }}</label><input class="form-control" name="borrower_name" required maxlength="140" value="{{ (profile.borrower_name or '')|e }}" {% if locked %}readonly{% endif %}></div>
+				<div class="form-group"><label>{{ _("Date of birth / founded") }}</label><input class="form-control" type="date" name="date_of_birth" value="{{ profile.date_of_birth or '' }}" {% if locked %}readonly{% endif %}></div>
+				<div class="form-group"><label>{{ _("National ID / registration number") }}</label><input class="form-control" name="national_id" maxlength="60" value="{{ (profile.national_id or '')|e }}" {% if locked %}readonly{% endif %}></div>
+				<div class="form-group"><label>{{ _("Mobile") }}</label><input class="form-control" name="mobile_no" required maxlength="30" value="{{ (profile.mobile_no or '')|e }}"></div>
+				<div class="form-group"><label>{{ _("City / village") }}</label><input class="form-control" name="city" maxlength="140" value="{{ (profile.city or '')|e }}"></div>
+			</div>
+			<div class="form-group"><label>{{ _("Address") }}</label><textarea class="form-control" name="address_line" rows="2" maxlength="500">{{ (profile.address_line or '')|e }}</textarea></div>
+			<div class="ll-form-grid">
+				<div class="form-group"><label>{{ _("Occupation / business") }}</label><input class="form-control" name="occupation" maxlength="140" value="{{ (profile.occupation or '')|e }}"></div>
+				<div class="form-group"><label>{{ _("Employer / business name") }}</label><input class="form-control" name="employer" maxlength="140" value="{{ (profile.employer or '')|e }}"></div>
+				<div class="form-group"><label>{{ _("Years in business or employment") }}</label><input class="form-control" type="number" min="0" step="0.5" name="employment_years" value="{{ profile.employment_years or '' }}"></div>
+				<div class="form-group"><label>{{ _("Monthly income") }}</label><input class="form-control" type="number" min="0" step="any" name="monthly_income" required value="{{ profile.monthly_income or '' }}"></div>
+				<div class="form-group"><label>{{ _("Monthly household expenses") }}</label><input class="form-control" type="number" min="0" step="any" name="monthly_expenses" value="{{ profile.monthly_expenses or '' }}"></div>
+				<div class="form-group"><label>{{ _("Other loan repayments a month") }}</label><input class="form-control" type="number" min="0" step="any" name="other_debt_payments" value="{{ profile.other_debt_payments or '' }}"></div>
+			</div>
+		</div>
+		<div class="ll-box">
+			<h3>{{ _("The loan") }}</h3>
+			<div class="ll-form-grid">
+				<div class="form-group"><label>{{ _("Loan product") }}</label><select class="form-control" name="product">
+					{% for p in products %}<option value="{{ p.name|e }}">{{ p.name|e }} · {{ p.annual_rate }}%</option>{% endfor %}</select></div>
+				<div class="form-group"><label>{{ _("Amount") }}</label><input class="form-control" type="number" min="1" step="any" name="amount" required></div>
+				<div class="form-group"><label>{{ _("Instalments") }}</label><input class="form-control" type="number" min="1" max="600" name="instalments" value="12" required></div>
+				<div class="form-group"><label>{{ _("Purpose") }}</label><select class="form-control" name="purpose">
+					{% for t in ["Business", "Agriculture", "Education", "Housing", "Health", "Consumption", "Other"] %}<option value="{{ t }}">{{ _(t) }}</option>{% endfor %}</select></div>
+			</div>
+			<div class="form-group"><label>{{ _("What the money is for") }}</label><textarea class="form-control" name="purpose_details" rows="3" maxlength="2000"></textarea></div>
+			<div class="ll-web__muted ll-product-note"></div>
+		</div>
+		<div class="ll-box">
+			<h3>{{ _("Documents") }}</h3>
+			<div class="ll-web__muted ll-needed"></div>
+			<div class="ll-docs"></div>
+			<button type="button" class="btn btn-default btn-xs ll-add-doc">{{ _("Add a document") }}</button>
+			<div class="ll-web__muted" style="margin-top: 6px">{{ _("PDF, JPG or PNG, up to 10 MB each.") }}</div>
+		</div>
+		<div class="ll-actions"><button type="submit" class="btn btn-primary">{{ _("Send the Application") }}</button></div>
+	</form>
+	<div class="ll-done"></div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if open and products %}
+<script>
+frappe.ready(function () {
+	const REQUIRED = {{ required | tojson }};
+	const PRODUCTS = {{ products | tojson }};
+	const T = {{ {"needed": _("Needed for this loan:"), "none": _("No documents are needed up front."), "doc": _("Document name"), "sent": _("Thank you! Your application {0} is with our credit team."),
+		"missing": _("Saved as a draft: please add {0} and send it again from My Loans, or contact your loan officer."), "limits": _("From {0} to {1}, in {2} to {3} instalments."),
+		"read": _("The file could not be read.")} | tojson }};
+	const form = document.querySelector(".ll-apply");
+	const docs = form.querySelector(".ll-docs");
+	const esc = function (v) { return frappe.utils.escape_html(String(v == null ? "" : v)); };
+	function product_changed() {
+		const name = form.product.value;
+		const need = REQUIRED[name] || [];
+		form.querySelector(".ll-needed").innerHTML = need.length ? T.needed + " <b>" + need.map(esc).join(", ") + "</b>" : T.none;
+		docs.innerHTML = "";
+		need.forEach(function (d) { add_doc(d); });
+		const p = PRODUCTS.find(function (x) { return x.name === name; }) || {};
+		form.querySelector(".ll-product-note").textContent = (p.description || "") + " " + T.limits.replace("{0}", format_currency(p.min_amount || 0)).replace("{1}", format_currency(p.max_amount || 0))
+			.replace("{2}", p.min_instalments || 1).replace("{3}", p.max_instalments || 1);
+	}
+	function add_doc(label) {
+		const row = document.createElement("div");
+		row.className = "ll-form-grid";
+		row.innerHTML = '<div class="form-group"><input class="form-control ll-doc-type" maxlength="140" placeholder="' + esc(T.doc) + '" value="' + esc(label || "") + '"></div>'
+			+ '<div class="form-group"><input class="form-control ll-doc-file" type="file" accept=".pdf,.png,.jpg,.jpeg"></div>';
+		docs.appendChild(row);
+	}
+	function read(file) {
+		return new Promise(function (resolve, reject) {
+			const reader = new FileReader();
+			reader.onload = function () { resolve(reader.result); };
+			reader.onerror = function () { reject(T.read); };
+			reader.readAsDataURL(file);
+		});
+	}
+	form.product.addEventListener("change", product_changed);
+	form.querySelector(".ll-add-doc").addEventListener("click", function () { add_doc(""); });
+	product_changed();
+	form.addEventListener("submit", async function (e) {
+		e.preventDefault();
+		const data = new FormData(form);
+		const profile = {};
+		["borrower_type", "borrower_name", "date_of_birth", "national_id", "mobile_no", "city", "address_line", "occupation", "employer", "employment_years", "monthly_income", "monthly_expenses", "other_debt_payments"]
+			.forEach(function (k) { profile[k] = data.get(k); });
+		const application = { product: data.get("product"), amount: data.get("amount"), instalments: data.get("instalments"), purpose: data.get("purpose"), purpose_details: data.get("purpose_details") };
+		const uploads = [];
+		for (const row of docs.children) {
+			const file = row.querySelector(".ll-doc-file").files[0];
+			if (!file) continue;
+			uploads.push({ document_type: row.querySelector(".ll-doc-type").value, file_name: file.name, data: await read(file) });
+		}
+		frappe.call({ method: "loan_ledger.portal.apply", type: "POST", freeze: true, args: { profile: profile, application: application, documents: uploads }, callback: function (r) {
+			const out = r.message;
+			if (!out) return;
+			form.style.display = "none";
+			const text = out.missing && out.missing.length ? T.missing.replace("{0}", out.missing.map(esc).join(", ")) : T.sent.replace("{0}", esc(out.application));
+			document.querySelector(".ll-done").innerHTML = '<div class="ll-box ll-box--notice">' + text + ' <a href="/my-loans">' + {{ _("My Loans") | tojson }} + "</a></div>";
+		} });
+	});
+});
+</script>
+{% endif %}
+{% endblock %}

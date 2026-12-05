@@ -1,0 +1,310 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "loan",
+  "borrower_name",
+  "posting_date",
+  "reason",
+  "column_break_1",
+  "principal_outstanding",
+  "capitalise_arrears",
+  "waive_penalty",
+  "section_break_2",
+  "annual_rate",
+  "instalments",
+  "repayment_frequency",
+  "column_break_3",
+  "first_due_date",
+  "grace_instalments",
+  "section_break_4",
+  "arrears_capitalised",
+  "interest_waived",
+  "penalty_waived",
+  "column_break_5",
+  "old_instalment",
+  "new_instalment",
+  "journal_entry",
+  "snapshot",
+  "section_break_6",
+  "new_schedule",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "RST-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "RST-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "loan",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Loan",
+   "options": "Lend Loan",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "loan.borrower_name",
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "label": "Borrower Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "principal_outstanding",
+   "fieldtype": "Currency",
+   "label": "Principal Outstanding",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "capitalise_arrears",
+   "fieldtype": "Check",
+   "label": "Add Overdue Accrued Interest to the Principal"
+  },
+  {
+   "default": "1",
+   "fieldname": "waive_penalty",
+   "fieldtype": "Check",
+   "label": "Waive the Penalty Due"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "New Terms"
+  },
+  {
+   "fieldname": "annual_rate",
+   "fieldtype": "Percent",
+   "label": "Interest Rate (% a Year)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "instalments",
+   "fieldtype": "Int",
+   "label": "Instalments",
+   "reqd": 1
+  },
+  {
+   "fieldname": "repayment_frequency",
+   "fieldtype": "Select",
+   "label": "Repayments",
+   "options": "Monthly\nWeekly\nFortnightly\nQuarterly\nHalf-Yearly\nYearly",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_due_date",
+   "fieldtype": "Date",
+   "label": "First Due Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "grace_instalments",
+   "fieldtype": "Int",
+   "label": "Interest-Only Instalments at the Start"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Effect"
+  },
+  {
+   "fieldname": "arrears_capitalised",
+   "fieldtype": "Currency",
+   "label": "Interest Capitalised",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "interest_waived",
+   "fieldtype": "Currency",
+   "label": "Unaccrued Interest Waived",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "penalty_waived",
+   "fieldtype": "Currency",
+   "label": "Penalty Waived",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "old_instalment",
+   "fieldtype": "Currency",
+   "label": "Old Instalment",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_instalment",
+   "fieldtype": "Currency",
+   "label": "New Instalment",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "snapshot",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Schedule Before",
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "New Schedule"
+  },
+  {
+   "fieldname": "new_schedule",
+   "fieldtype": "Table",
+   "label": "New Schedule",
+   "options": "Lend Instalment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Lend Restructure",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Servicing",
+ "name": "Lend Restructure",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "loan",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

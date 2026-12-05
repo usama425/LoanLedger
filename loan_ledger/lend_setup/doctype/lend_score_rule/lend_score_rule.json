@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "factor",
+  "from_value",
+  "to_value",
+  "points",
+  "when_missing",
+  "knockout",
+  "label"
+ ],
+ "fields": [
+  {
+   "fieldname": "factor",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Factor",
+   "options": "Age (years)\nMonthly income\nDebt-to-income ratio (%)\nYears in business or employment\nActive loans with us\nInstalments paid on time (%)\nWorst days past due on past loans\nCollateral cover (%)\nGuarantors\nCredit bureau score\nMember of a lending group (1/0)\nIdentity verified (1/0)",
+   "reqd": 1
+  },
+  {
+   "description": "Empty = no lower limit",
+   "fieldname": "from_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "From"
+  },
+  {
+   "description": "Empty = no upper limit",
+   "fieldname": "to_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "To"
+  },
+  {
+   "fieldname": "points",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Points"
+  },
+  {
+   "fieldname": "when_missing",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Applies When Unknown"
+  },
+  {
+   "description": "Matching this band declines the application whatever the score.",
+   "fieldname": "knockout",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Decline"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Band Label"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Setup",
+ "name": "Lend Score Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

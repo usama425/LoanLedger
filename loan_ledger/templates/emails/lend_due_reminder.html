@@ -1,0 +1,6 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(loan.borrower_name|e) }}</p>
+	<p>{{ _("A friendly reminder: instalment {0} of loan {1}, {2}, is due on {3}.").format(row.instalment, loan.name, frappe.utils.fmt_money((row.total or 0) - (row.paid_principal or 0) - (row.paid_interest or 0), currency=loan.currency), due) }}</p>
+	{% if loan.overdue_amount %}<p style="padding: 10px 12px; background: #fff5f5; border-radius: 6px; color: #c92a2a;">{{ _("{0} from earlier instalments is also overdue.").format(frappe.utils.fmt_money(loan.overdue_amount, currency=loan.currency)) }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your schedule") }}</a></p>
+</div>

@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+{%- set colors = {"Active": "green", "Closed": "", "Written Off": "red", "Sanctioned": "blue", "Approved": "green", "Rejected": "red", "Submitted": "blue", "Under Appraisal": "orange", "Draft": "", "Withdrawn": ""} -%}
+<div class="ll-web">
+	<h1>{{ _("My Loans") }}</h1>
+	{% if borrower %}<div class="ll-web__muted">{{ borrower.borrower_name|e }}</div>{% endif %}
+	<div class="ll-actions"><a class="btn btn-primary btn-sm" href="/apply-loan">{{ _("Apply for a Loan") }}</a> <a class="btn btn-default btn-sm" href="/loan-calculator">{{ _("Loan Calculator") }}</a></div>
+
+	{% if not borrower %}
+	<div class="ll-box ll-box--notice">{{ _("You don't have a loan with us yet.") }} <a href="/apply-loan">{{ _("Apply online") }}</a></div>
+	{% else %}
+	{% if loans %}
+	<div class="ll-cards" style="margin-top: 16px">
+		{% for l in loans %}
+		<a class="ll-loan" href="/my-loans/{{ l.name }}">
+			<div class="ll-web__muted">{{ l.name }} · {{ l.product|e }}</div>
+			<div class="ll-loan__amount">{{ frappe.utils.fmt_money(l.principal, currency=l.currency) }}</div>
+			<span class="ll-pill ll-pill--{{ colors.get(l.status, '') }}">{{ _(l.status) }}</span>
+			{% if l.status == "Active" %}
+			<div style="margin-top: 8px">
+				{% if l.overdue_amount %}<div style="color: #c92a2a"><b>{{ _("Overdue") }}: {{ frappe.utils.fmt_money(l.overdue_amount, currency=l.currency) }}</b></div>{% endif %}
+				<div>{{ _("Outstanding") }}: {{ frappe.utils.fmt_money(l.principal_outstanding, currency=l.currency) }}</div>
+				{% if l.next_due_date %}<div class="ll-web__muted">{{ _("Next: {0} on {1}").format(frappe.utils.fmt_money(l.next_due_amount, currency=l.currency), frappe.format_date(l.next_due_date)) }}</div>{% endif %}
+			</div>
+			{% elif l.status == "Closed" %}<div class="ll-web__muted" style="margin-top: 8px">{{ _("Repaid on {0}").format(frappe.format_date(l.closed_on)) if l.closed_on else "" }}</div>{% endif %}
+		</a>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if applications %}
+	<div class="ll-box">
+		<h3>{{ _("Applications") }}</h3>
+		<table class="ll-table">
+			<thead><tr><th>{{ _("Applied") }}</th><th>{{ _("Product") }}</th><th class="num">{{ _("Amount") }}</th><th>{{ _("Status") }}</th></tr></thead>
+			<tbody>{% for a in applications %}<tr>
+				<td>{{ frappe.format_date(a.application_date) if a.application_date else "" }}</td><td>{{ a.product|e }}</td>
+				<td class="num">{{ frappe.utils.fmt_money(a.approved_amount or a.amount) }}</td>
+				<td><span class="ll-pill ll-pill--{{ colors.get(a.status, '') }}">{{ _(a.status) }}</span>{% if a.status == "Rejected" and a.rejection_reason %}<div class="ll-web__muted">{{ a.rejection_reason|e }}</div>{% endif %}</td>
+			</tr>{% endfor %}</tbody>
+		</table>
+	</div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,455 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:product_name",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "product_name",
+  "company",
+  "currency",
+  "is_active",
+  "column_break_2",
+  "borrower_type",
+  "description",
+  "section_break_3",
+  "interest_method",
+  "annual_rate",
+  "column_break_4",
+  "min_rate",
+  "max_rate",
+  "repayment_frequency",
+  "section_break_5",
+  "min_amount",
+  "max_amount",
+  "column_break_6",
+  "min_instalments",
+  "max_instalments",
+  "max_grace_instalments",
+  "section_break_7",
+  "scorecard",
+  "max_debt_to_income",
+  "column_break_8",
+  "min_collateral_cover",
+  "guarantors_needed",
+  "required_documents",
+  "tab_break_9",
+  "section_break_10",
+  "fees",
+  "section_break_11",
+  "penalty_rate",
+  "penalty_basis",
+  "column_break_12",
+  "penalty_grace_days",
+  "allocation_order",
+  "section_break_13",
+  "allow_prepayment",
+  "prepayment_fee_percent",
+  "column_break_14",
+  "prepayment_lock_in",
+  "tab_break_15",
+  "section_break_16",
+  "loan_account",
+  "interest_receivable_account",
+  "column_break_17",
+  "interest_income_account",
+  "penalty_income_account",
+  "fee_income_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "Product Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Any Borrower",
+   "fieldname": "borrower_type",
+   "fieldtype": "Select",
+   "label": "For",
+   "options": "Any Borrower\nIndividual\nBusiness\nGroup Members"
+  },
+  {
+   "description": "Shown to borrowers on the portal.",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Interest"
+  },
+  {
+   "fieldname": "interest_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Interest Method",
+   "options": "Reducing Balance (EMI)\nFlat\nReducing Balance (Equal Principal)\nInterest Only (Bullet)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "annual_rate",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Interest Rate (% a Year)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_rate",
+   "fieldtype": "Percent",
+   "label": "Lowest Rate an Approver Can Set"
+  },
+  {
+   "fieldname": "max_rate",
+   "fieldtype": "Percent",
+   "label": "Highest Rate an Approver Can Set"
+  },
+  {
+   "fieldname": "repayment_frequency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Repayments",
+   "options": "Monthly\nWeekly\nFortnightly\nQuarterly\nHalf-Yearly\nYearly",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Limits"
+  },
+  {
+   "fieldname": "min_amount",
+   "fieldtype": "Currency",
+   "label": "Smallest Loan",
+   "options": "currency"
+  },
+  {
+   "fieldname": "max_amount",
+   "fieldtype": "Currency",
+   "label": "Largest Loan",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "min_instalments",
+   "fieldtype": "Int",
+   "label": "Fewest Instalments"
+  },
+  {
+   "default": "24",
+   "fieldname": "max_instalments",
+   "fieldtype": "Int",
+   "label": "Most Instalments"
+  },
+  {
+   "fieldname": "max_grace_instalments",
+   "fieldtype": "Int",
+   "label": "Interest-Only Instalments Allowed at the Start"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Credit"
+  },
+  {
+   "fieldname": "scorecard",
+   "fieldtype": "Link",
+   "label": "Credit Scorecard",
+   "options": "Lend Credit Scorecard"
+  },
+  {
+   "default": "50",
+   "fieldname": "max_debt_to_income",
+   "fieldtype": "Percent",
+   "label": "Highest Debt-to-Income (%)"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_collateral_cover",
+   "fieldtype": "Percent",
+   "label": "Collateral Cover Needed (%)"
+  },
+  {
+   "fieldname": "guarantors_needed",
+   "fieldtype": "Int",
+   "label": "Guarantors Needed"
+  },
+  {
+   "description": "One per line.",
+   "fieldname": "required_documents",
+   "fieldtype": "Small Text",
+   "label": "Documents Needed"
+  },
+  {
+   "fieldname": "tab_break_9",
+   "fieldtype": "Tab Break",
+   "label": "Charges"
+  },
+  {
+   "description": "Deducted from the amount paid out at disbursement.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "fieldname": "fees",
+   "fieldtype": "Table",
+   "label": "Fees",
+   "options": "Lend Product Fee"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Late Payment"
+  },
+  {
+   "description": "Charged every day an instalment is overdue.",
+   "fieldname": "penalty_rate",
+   "fieldtype": "Percent",
+   "label": "Penalty (% a Year on Arrears)"
+  },
+  {
+   "fieldname": "penalty_basis",
+   "fieldtype": "Select",
+   "label": "Penalty On",
+   "options": "Overdue Instalment\nOverdue Principal"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "penalty_grace_days",
+   "fieldtype": "Int",
+   "label": "Days Before the Penalty Starts"
+  },
+  {
+   "fieldname": "allocation_order",
+   "fieldtype": "Select",
+   "label": "Payments Pay Off",
+   "options": "Penalty, Interest, Principal\nInterest, Principal, Penalty\nInstalment by Instalment"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Prepayment"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_prepayment",
+   "fieldtype": "Check",
+   "label": "Allow Prepayment"
+  },
+  {
+   "fieldname": "prepayment_fee_percent",
+   "fieldtype": "Percent",
+   "label": "Prepayment Fee (% of the Principal Prepaid)"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prepayment_lock_in",
+   "fieldtype": "Int",
+   "label": "No Prepayment Before Instalment"
+  },
+  {
+   "fieldname": "tab_break_15",
+   "fieldtype": "Tab Break",
+   "label": "Accounts"
+  },
+  {
+   "description": "The ledgers this product's loans post to.",
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "loan_account",
+   "fieldtype": "Link",
+   "label": "Loan Portfolio",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_receivable_account",
+   "fieldtype": "Link",
+   "label": "Interest Receivable",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "interest_income_account",
+   "fieldtype": "Link",
+   "label": "Interest Income",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "penalty_income_account",
+   "fieldtype": "Link",
+   "label": "Penalty Income",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fee_income_account",
+   "fieldtype": "Link",
+   "label": "Fee Income",
+   "options": "Account"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Setup",
+ "name": "Lend Product",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Collections Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "interest_method,repayment_frequency",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,81 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="ll-web">
+	<div class="ll-web__muted"><a href="/my-loans">{{ _("My Loans") }}</a></div>
+	{% if not loan %}
+	<h1>{{ _("Not Available") }}</h1>
+	<div class="ll-box">{{ _("This loan doesn't exist or isn't yours.") }}</div>
+	{% else %}
+	{%- set cur = loan.currency -%}
+	<h1>{{ _("Loan {0}").format(loan.name) }}</h1>
+	<div class="ll-web__muted">{{ loan.product|e }} · {{ _(loan.interest_method) }} · {{ _("{0}% a year").format(loan.annual_rate) }} · {{ _(loan.repayment_frequency) }}</div>
+
+	<div class="ll-box">
+		<div class="ll-figures">
+			<div class="ll-figure"><span>{{ _("Loan") }}</span><b>{{ frappe.utils.fmt_money(loan.principal, currency=cur) }}</b></div>
+			<div class="ll-figure"><span>{{ _("Outstanding") }}</span><b>{{ frappe.utils.fmt_money(loan.principal_outstanding, currency=cur) }}</b></div>
+			<div class="ll-figure"><span>{{ _("Due now") }}</span><b {% if loan.overdue_amount %}style="color: #c92a2a"{% endif %}>{{ frappe.utils.fmt_money(loan.total_due, currency=cur) }}</b></div>
+			<div class="ll-figure"><span>{{ _("Next instalment") }}</span><b>{{ frappe.utils.fmt_money(loan.next_due_amount, currency=cur) if loan.next_due_date else "—" }}</b>{% if loan.next_due_date %}<div class="ll-web__muted">{{ frappe.format_date(loan.next_due_date) }}</div>{% endif %}</div>
+			<div class="ll-figure"><span>{{ _("Paid so far") }}</span><b>{{ frappe.utils.fmt_money(loan.total_paid, currency=cur) }}</b></div>
+			<div class="ll-figure"><span>{{ _("APR") }}</span><b>{{ loan.apr if loan.apr else "—" }}%</b></div>
+		</div>
+		{% if loan.overdue_amount %}<div class="ll-box ll-box--warn">{{ _("{0} is overdue. Please pay it as soon as you can: a penalty is charged for every day late.").format(frappe.utils.fmt_money(loan.overdue_amount, currency=cur)) }}</div>{% endif %}
+		<div class="ll-actions">
+			<a class="btn btn-default btn-sm" href="/api/method/loan_ledger.portal.download?loan={{ loan.name }}&what=statement">{{ _("Statement (PDF)") }}</a>
+			<a class="btn btn-default btn-sm" href="/api/method/loan_ledger.portal.download?loan={{ loan.name }}&what=schedule">{{ _("Schedule (PDF)") }}</a>
+			{% if loan.status == "Closed" %}<a class="btn btn-primary btn-sm" href="/api/method/loan_ledger.portal.download?loan={{ loan.name }}&what=no-dues">{{ _("No Dues Certificate") }}</a>{% endif %}
+			{% if loan.status == "Active" %}<button type="button" class="btn btn-default btn-sm ll-settle">{{ _("What would it take to repay it all today?") }}</button>{% endif %}
+		</div>
+		<div class="ll-settlement"></div>
+	</div>
+
+	<div class="ll-box">
+		<h3>{{ _("Repayment schedule") }}</h3>
+		<div class="ll-scroll"><table class="ll-table">
+			<thead><tr><th>#</th><th>{{ _("Due") }}</th><th class="num">{{ _("Principal") }}</th><th class="num">{{ _("Interest") }}</th><th class="num">{{ _("Instalment") }}</th><th class="num">{{ _("Paid") }}</th><th>{{ _("Status") }}</th></tr></thead>
+			<tbody>{% for r in schedule %}<tr class="{{ 'overdue' if r.status == 'Overdue' else ('paid' if r.status == 'Paid' else '') }}">
+				<td>{{ r.instalment }}</td><td>{{ frappe.format_date(r.due_date) }}</td>
+				<td class="num">{{ frappe.utils.fmt_money(r.principal, currency=cur) }}</td><td class="num">{{ frappe.utils.fmt_money(r.interest, currency=cur) }}</td>
+				<td class="num"><b>{{ frappe.utils.fmt_money(r.total, currency=cur) }}</b></td>
+				<td class="num">{{ frappe.utils.fmt_money((r.paid_principal or 0) + (r.paid_interest or 0), currency=cur) }}</td>
+				<td>{{ _(r.status) }}{% if r.penalty and (r.penalty - (r.paid_penalty or 0) - (r.waived_penalty or 0)) > 0 %} <span class="ll-pill ll-pill--red">{{ _("penalty {0}").format(frappe.utils.fmt_money(r.penalty - (r.paid_penalty or 0) - (r.waived_penalty or 0), currency=cur)) }}</span>{% endif %}</td>
+			</tr>{% endfor %}</tbody>
+		</table></div>
+	</div>
+
+	<div class="ll-box">
+		<h3>{{ _("Statement") }}</h3>
+		<div class="ll-scroll"><table class="ll-table">
+			<thead><tr><th>{{ _("Date") }}</th><th>{{ _("Details") }}</th><th class="num">{{ _("Charged") }}</th><th class="num">{{ _("Paid") }}</th><th class="num">{{ _("Balance") }}</th></tr></thead>
+			<tbody>{% for s in statement %}<tr>
+				<td>{{ frappe.format_date(s.date) }}</td><td>{{ _(s.text) }}</td>
+				<td class="num">{{ frappe.utils.fmt_money(s.debit, currency=cur) if s.debit else "" }}</td>
+				<td class="num">{{ frappe.utils.fmt_money(s.credit, currency=cur) if s.credit else "" }}</td>
+				<td class="num">{{ frappe.utils.fmt_money(s.balance, currency=cur) }}</td>
+			</tr>{% else %}<tr><td colspan="5" class="ll-web__muted">{{ _("Nothing yet.") }}</td></tr>{% endfor %}</tbody>
+		</table></div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+{% if loan and loan.status == "Active" %}
+<script>
+frappe.ready(function () {
+	const LOAN = {{ loan.name | tojson }};
+	const T = {{ {"total": _("To repay everything today"), "note": _("Interest of instalments not yet due is not charged."), "fee": _("Prepayment fee"), "days": _("Interest since the last due date")} | tojson }};
+	const btn = document.querySelector(".ll-settle");
+	btn.addEventListener("click", function () {
+		frappe.call({ method: "loan_ledger.portal.settlement_quote", args: { loan: LOAN }, callback: function (r) {
+			const q = r.message || {};
+			const fmt = function (v) { return format_currency(v || 0, {{ loan.currency | tojson }}); };
+			document.querySelector(".ll-settlement").innerHTML = '<div class="ll-box ll-box--notice"><b>' + T.total + ": " + fmt(q.total) + "</b><div class=\"ll-web__muted\">"
+				+ T.days + " " + fmt(q.broken_period_interest) + " · " + T.fee + " " + fmt(q.prepayment_fee) + "<br>" + T.note + "</div></div>";
+		} });
+	});
+});
+</script>
+{% endif %}
+{% endblock %}

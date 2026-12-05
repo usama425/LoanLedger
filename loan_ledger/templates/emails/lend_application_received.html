@@ -1,0 +1,5 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(app.borrower_name|e) }}</p>
+	<p>{{ _("We received your application for a {0} loan of {1} over {2} instalments. Our credit team will look at it and get back to you.").format(app.product|e, frappe.utils.fmt_money(app.amount, currency=app.currency), app.instalments) }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Follow your application") }}</a></p>
+</div>

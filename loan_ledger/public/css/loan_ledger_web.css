@@ -1,0 +1,31 @@
+/* LoanLedger borrower portal */
+.ll-web { max-width: 1000px; margin: 0 auto; padding: 8px 0 40px; }
+.ll-web h1 { font-size: 1.7rem; margin-bottom: 6px; }
+.ll-web__muted { color: #6b7280; font-size: 0.9rem; }
+.ll-box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 18px; margin: 14px 0; background: #fff; }
+.ll-box h3 { font-size: 1.05rem; margin: 0 0 10px; }
+.ll-box--notice { background: #e3fafc; border-color: #99e9f2; }
+.ll-box--warn { background: #fff5f5; border-color: #ffc9c9; }
+.ll-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ll-loan { display: block; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; color: inherit; text-decoration: none !important; background: #fff; }
+.ll-loan:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); }
+.ll-loan__amount { font-size: 1.4rem; font-weight: 700; color: #0b7285; }
+.ll-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.ll-table th { text-align: left; background: #f1f3f5; padding: 7px 8px; font-weight: 600; }
+.ll-table td { padding: 7px 8px; border-bottom: 1px solid #f1f3f5; }
+.ll-table .num { text-align: right; white-space: nowrap; }
+.ll-table tr.overdue td { background: #fff5f5; }
+.ll-table tr.paid td { color: #868e96; }
+.ll-pill { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; background: #f1f3f5; color: #495057; }
+.ll-pill--green { background: #d3f9d8; color: #2b8a3e; }
+.ll-pill--red { background: #ffe3e3; color: #c92a2a; }
+.ll-pill--blue { background: #d0ebff; color: #1864ab; }
+.ll-pill--orange { background: #ffe8cc; color: #d9480f; }
+.ll-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ll-figure { background: #f8f9fa; border-radius: 8px; padding: 10px 12px; }
+.ll-figure b { display: block; font-size: 1.15rem; }
+.ll-figure span { color: #6b7280; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.ll-form .form-group { margin-bottom: 12px; }
+.ll-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.ll-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ll-scroll { overflow-x: auto; }

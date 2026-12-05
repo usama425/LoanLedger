@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "borrower",
+  "borrower_name",
+  "role",
+  "joined_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "borrower",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Borrower",
+   "options": "Lend Borrower",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "borrower.borrower_name",
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "label": "Borrower Name",
+   "read_only": 1
+  },
+  {
+   "default": "Member",
+   "fieldname": "role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Member\nLeader\nSecretary\nTreasurer"
+  },
+  {
+   "fieldname": "joined_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Joined On"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Borrowers",
+ "name": "Lend Group Member",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

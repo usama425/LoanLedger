@@ -1,0 +1,814 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 10:00:00.000000",
+ "default_print_format": "Lend Loan Agreement",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "borrower",
+  "borrower_name",
+  "customer",
+  "product",
+  "application",
+  "company",
+  "currency",
+  "column_break_2",
+  "status",
+  "classification",
+  "branch",
+  "loan_officer",
+  "lending_group",
+  "cost_center",
+  "section_break_3",
+  "principal",
+  "interest_method",
+  "annual_rate",
+  "repayment_frequency",
+  "column_break_4",
+  "instalments",
+  "grace_instalments",
+  "disbursement_date",
+  "first_due_date",
+  "section_break_5",
+  "instalment_amount",
+  "total_interest",
+  "total_payable",
+  "column_break_6",
+  "total_fees",
+  "apr",
+  "effective_rate",
+  "section_break_7",
+  "schedule",
+  "tab_break_8",
+  "section_break_9",
+  "fees",
+  "section_break_10",
+  "penalty_rate",
+  "penalty_basis",
+  "penalty_grace_days",
+  "allocation_order",
+  "column_break_11",
+  "allow_prepayment",
+  "prepayment_fee_percent",
+  "prepayment_lock_in",
+  "section_break_12",
+  "collateral",
+  "section_break_13",
+  "guarantors",
+  "tab_break_14",
+  "loan_account",
+  "interest_receivable_account",
+  "column_break_15",
+  "interest_income_account",
+  "penalty_income_account",
+  "fee_income_account",
+  "tab_break_16",
+  "section_break_17",
+  "disbursed_amount",
+  "disbursed_on",
+  "principal_outstanding",
+  "interest_receivable",
+  "total_paid",
+  "column_break_18",
+  "total_due",
+  "interest_due",
+  "penalty_due",
+  "overdue_amount",
+  "days_past_due",
+  "column_break_19",
+  "next_due_date",
+  "next_due_amount",
+  "maturity_date",
+  "is_npa",
+  "npa_since",
+  "section_break_20",
+  "provision_held",
+  "written_off_amount",
+  "column_break_21",
+  "closed_on",
+  "restructured",
+  "refreshed_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Loan"
+  },
+  {
+   "default": "LN-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "LN-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "borrower",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Borrower",
+   "options": "Lend Borrower",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "borrower.borrower_name",
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "label": "Borrower Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "borrower.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Product",
+   "options": "Lend Product",
+   "reqd": 1
+  },
+  {
+   "fieldname": "application",
+   "fieldtype": "Link",
+   "label": "Application",
+   "no_copy": 1,
+   "options": "Lend Application",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "company.default_currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nSanctioned\nActive\nClosed\nWritten Off\nCancelled",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "classification",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Class",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "loan_officer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Loan Officer",
+   "options": "User"
+  },
+  {
+   "fetch_from": "borrower.lending_group",
+   "fieldname": "lending_group",
+   "fieldtype": "Link",
+   "label": "Lending Group",
+   "options": "Lend Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "principal",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Loan Amount",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_method",
+   "fieldtype": "Select",
+   "label": "Interest Method",
+   "options": "Reducing Balance (EMI)\nFlat\nReducing Balance (Equal Principal)\nInterest Only (Bullet)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "annual_rate",
+   "fieldtype": "Percent",
+   "label": "Interest Rate (% a Year)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "repayment_frequency",
+   "fieldtype": "Select",
+   "label": "Repayments",
+   "options": "Monthly\nWeekly\nFortnightly\nQuarterly\nHalf-Yearly\nYearly",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "instalments",
+   "fieldtype": "Int",
+   "label": "Instalments",
+   "reqd": 1
+  },
+  {
+   "fieldname": "grace_instalments",
+   "fieldtype": "Int",
+   "label": "Interest-Only Instalments at the Start"
+  },
+  {
+   "description": "The schedule is rebuilt from the actual date if the money goes out later.",
+   "fieldname": "disbursement_date",
+   "fieldtype": "Date",
+   "label": "Disbursement Date",
+   "reqd": 1
+  },
+  {
+   "description": "Empty = one period after disbursement.",
+   "fieldname": "first_due_date",
+   "fieldtype": "Date",
+   "label": "First Due Date"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Cost to the Borrower"
+  },
+  {
+   "allow_on_submit": 1,
+   "bold": 1,
+   "fieldname": "instalment_amount",
+   "fieldtype": "Currency",
+   "label": "Instalment",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_interest",
+   "fieldtype": "Currency",
+   "label": "Total Interest",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_payable",
+   "fieldtype": "Currency",
+   "label": "Total Payable",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_fees",
+   "fieldtype": "Currency",
+   "label": "Fees",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "The annual rate of all the cash flows, fees included.",
+   "fieldname": "apr",
+   "fieldtype": "Percent",
+   "label": "APR",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "effective_rate",
+   "fieldtype": "Percent",
+   "label": "Effective Annual Rate",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Repayment Schedule"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "schedule",
+   "fieldtype": "Table",
+   "label": "Schedule",
+   "options": "Lend Instalment"
+  },
+  {
+   "fieldname": "tab_break_8",
+   "fieldtype": "Tab Break",
+   "label": "Charges & Security"
+  },
+  {
+   "description": "Deducted from the disbursement.",
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "fieldname": "fees",
+   "fieldtype": "Table",
+   "label": "Fees",
+   "options": "Lend Loan Fee"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Late Payment and Prepayment"
+  },
+  {
+   "fieldname": "penalty_rate",
+   "fieldtype": "Percent",
+   "label": "Penalty (% a Year on Arrears)"
+  },
+  {
+   "fieldname": "penalty_basis",
+   "fieldtype": "Select",
+   "label": "Penalty On",
+   "options": "Overdue Instalment\nOverdue Principal"
+  },
+  {
+   "fieldname": "penalty_grace_days",
+   "fieldtype": "Int",
+   "label": "Days Before the Penalty Starts"
+  },
+  {
+   "fieldname": "allocation_order",
+   "fieldtype": "Select",
+   "label": "Payments Pay Off",
+   "options": "Penalty, Interest, Principal\nInterest, Principal, Penalty\nInstalment by Instalment"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_prepayment",
+   "fieldtype": "Check",
+   "label": "Allow Prepayment"
+  },
+  {
+   "fieldname": "prepayment_fee_percent",
+   "fieldtype": "Percent",
+   "label": "Prepayment Fee (%)"
+  },
+  {
+   "fieldname": "prepayment_lock_in",
+   "fieldtype": "Int",
+   "label": "No Prepayment Before Instalment"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Collateral"
+  },
+  {
+   "fieldname": "collateral",
+   "fieldtype": "Table",
+   "label": "Collateral",
+   "options": "Lend Loan Collateral"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Guarantors"
+  },
+  {
+   "fieldname": "guarantors",
+   "fieldtype": "Table",
+   "label": "Guarantors",
+   "options": "Lend Guarantor"
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "loan_account",
+   "fieldtype": "Link",
+   "label": "Loan Portfolio",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interest_receivable_account",
+   "fieldtype": "Link",
+   "label": "Interest Receivable",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "interest_income_account",
+   "fieldtype": "Link",
+   "label": "Interest Income",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "penalty_income_account",
+   "fieldtype": "Link",
+   "label": "Penalty Income",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fee_income_account",
+   "fieldtype": "Link",
+   "label": "Fee Income",
+   "options": "Account"
+  },
+  {
+   "fieldname": "tab_break_16",
+   "fieldtype": "Tab Break",
+   "label": "Position"
+  },
+  {
+   "description": "Kept up to date by LoanLedger every day and with every transaction.",
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Balance"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "disbursed_amount",
+   "fieldtype": "Currency",
+   "label": "Disbursed",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "disbursed_on",
+   "fieldtype": "Date",
+   "label": "Disbursed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "principal_outstanding",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Principal Outstanding",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_receivable",
+   "fieldtype": "Currency",
+   "label": "Accrued Interest Unpaid",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "total_paid",
+   "fieldtype": "Currency",
+   "label": "Paid So Far",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "bold": 1,
+   "fieldname": "total_due",
+   "fieldtype": "Currency",
+   "label": "Due Now",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_due",
+   "fieldtype": "Currency",
+   "label": "Interest Due",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "penalty_due",
+   "fieldtype": "Currency",
+   "label": "Penalty Due",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "overdue_amount",
+   "fieldtype": "Currency",
+   "label": "Overdue",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "days_past_due",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days Past Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "next_due_date",
+   "fieldtype": "Date",
+   "label": "Next Due Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "next_due_amount",
+   "fieldtype": "Currency",
+   "label": "Next Instalment",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Last Due Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "is_npa",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Non-Performing",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "npa_since",
+   "fieldtype": "Date",
+   "label": "Non-Performing Since",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Closure"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "provision_held",
+   "fieldtype": "Currency",
+   "label": "Provision Held",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "written_off_amount",
+   "fieldtype": "Currency",
+   "label": "Written Off",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_21",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "restructured",
+   "fieldtype": "Check",
+   "label": "Restructured",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "refreshed_on",
+   "fieldtype": "Datetime",
+   "label": "Figures Updated",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Lend Loan",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Servicing",
+ "name": "Lend Loan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Collections Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "borrower,product,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "borrower_name",
+ "track_changes": 1
+}

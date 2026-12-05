@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(loan.borrower_name|e) }}</p>
+	<p>{{ _("Loan {0} is {1} days past due. To bring it up to date, please pay {2}.").format(loan.name, loan.days_past_due, frappe.utils.fmt_money(loan.total_due, currency=loan.currency)) }}</p>
+	{% if loan.penalty_due %}<p>{{ _("That includes a late payment penalty of {0}, which grows every day the arrears stay unpaid.").format(frappe.utils.fmt_money(loan.penalty_due, currency=loan.currency)) }}</p>{% endif %}
+	<p>{{ _("If you are having difficulty, please talk to us: we can often agree a plan.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your loan") }}</a></p>
+</div>

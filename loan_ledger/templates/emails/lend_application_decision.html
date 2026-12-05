@@ -1,0 +1,18 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(app.borrower_name|e) }}</p>
+	{% if approved %}
+	<p>{{ _("Good news: your loan application {0} is approved.").format(app.name) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Amount") }}</td><td><b>{{ frappe.utils.fmt_money(app.approved_amount, currency=app.currency) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Interest") }}</td><td>{{ _("{0}% a year").format(app.approved_rate) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Instalments") }}</td><td>{{ app.approved_instalments }}</td></tr>
+	</table>
+	{% if app.conditions %}<p style="padding: 10px 12px; background: #e3fafc; border-radius: 6px;"><b>{{ _("Conditions") }}:</b> {{ app.conditions|e }}</p>{% endif %}
+	<p>{{ _("The sanction letter is attached. We will contact you to sign the agreement and pay out the loan.") }}</p>
+	{% else %}
+	<p>{{ _("Thank you for applying. We are unable to approve application {0} at this time.").format(app.name) }}</p>
+	{% if app.rejection_reason %}<p style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ app.rejection_reason|e }}</p>{% endif %}
+	<p>{{ _("You are welcome to apply again later, or to talk to your loan officer about other options.") }}</p>
+	{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("My loans") }}</a></p>
+</div>

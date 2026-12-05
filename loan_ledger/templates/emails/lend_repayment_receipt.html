@@ -1,0 +1,12 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(loan.borrower_name|e) }}</p>
+	<p>{{ _("Thank you: we received {0} for loan {1} on {2}.").format(frappe.utils.fmt_money(repayment.amount, currency=loan.currency), loan.name, frappe.format_date(repayment.posting_date)) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		{% if repayment.penalty_paid %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Penalty") }}</td><td>{{ frappe.utils.fmt_money(repayment.penalty_paid, currency=loan.currency) }}</td></tr>{% endif %}
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Interest") }}</td><td>{{ frappe.utils.fmt_money((repayment.interest_paid or 0) + (repayment.broken_period_interest or 0), currency=loan.currency) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Principal") }}</td><td>{{ frappe.utils.fmt_money(repayment.principal_paid, currency=loan.currency) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Still to repay") }}</td><td><b>{{ frappe.utils.fmt_money(loan.principal_outstanding, currency=loan.currency) }}</b></td></tr>
+		{% if loan.next_due_date %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Next instalment") }}</td><td>{{ frappe.utils.fmt_money(loan.next_due_amount, currency=loan.currency) }} · {{ frappe.format_date(loan.next_due_date) }}</td></tr>{% endif %}
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your loan") }}</a></p>
+</div>

@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "instalment",
+  "due_date",
+  "opening_balance",
+  "principal",
+  "interest",
+  "total",
+  "closing_balance",
+  "paid_principal",
+  "paid_interest",
+  "penalty",
+  "paid_penalty",
+  "waived_penalty",
+  "penalty_upto",
+  "interest_receivable",
+  "accrued_on",
+  "status",
+  "paid_on",
+  "days_late"
+ ],
+ "fields": [
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "fieldname": "instalment",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "opening_balance",
+   "fieldtype": "Currency",
+   "label": "Opening Balance"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "fieldname": "principal",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Principal"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 1,
+   "fieldname": "interest",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Interest"
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Instalment"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "closing_balance",
+   "fieldtype": "Currency",
+   "label": "Closing Balance"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "paid_principal",
+   "fieldtype": "Currency",
+   "label": "Principal Paid",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "paid_interest",
+   "fieldtype": "Currency",
+   "label": "Interest Paid",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "penalty",
+   "fieldtype": "Currency",
+   "label": "Penalty Charged",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "paid_penalty",
+   "fieldtype": "Currency",
+   "label": "Penalty Paid",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "waived_penalty",
+   "fieldtype": "Currency",
+   "label": "Penalty Waived",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "penalty_upto",
+   "fieldtype": "Date",
+   "label": "Penalty Charged Up To",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "interest_receivable",
+   "fieldtype": "Currency",
+   "label": "Accrued Interest Unpaid",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "accrued_on",
+   "fieldtype": "Date",
+   "label": "Interest Accrued On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "columns": 2,
+   "default": "Upcoming",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Upcoming\nDue\nPartly Paid\nOverdue\nPenalty Due\nPaid",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "paid_on",
+   "fieldtype": "Date",
+   "label": "Paid On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "days_late",
+   "fieldtype": "Int",
+   "label": "Days Late",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Servicing",
+ "name": "Lend Instalment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,502 @@
+{
+ "charts": [
+  {
+   "chart_name": "Lend Disbursements",
+   "label": "Lend Disbursements"
+  },
+  {
+   "chart_name": "Lend Loans by Class",
+   "label": "Lend Loans by Class"
+  },
+  {
+   "chart_name": "Lend Collections",
+   "label": "Lend Collections"
+  },
+  {
+   "chart_name": "Lend Applications by Status",
+   "label": "Lend Applications by Status"
+  }
+ ],
+ "content": "[{\"id\": \"llw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today in the Warehouse</b></span>\", \"col\": 12}}, {\"id\": \"llw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Active Loans\", \"col\": 3}}, {\"id\": \"llw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Portfolio Outstanding\", \"col\": 3}}, {\"id\": \"llw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Overdue Amount\", \"col\": 3}}, {\"id\": \"llw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Loans over 30 Days Late\", \"col\": 3}}, {\"id\": \"llw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Non-Performing Loans\", \"col\": 3}}, {\"id\": \"llw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Applications to Decide\", \"col\": 3}}, {\"id\": \"llw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Disbursed This Month\", \"col\": 3}}, {\"id\": \"llw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Lend Collected This Month\", \"col\": 3}}, {\"id\": \"llw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"llw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Work</b></span>\", \"col\": 12}}, {\"id\": \"llw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cockpit\", \"col\": 4}}, {\"id\": \"llw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Collections Queue\", \"col\": 4}}, {\"id\": \"llw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Loan Calculator\", \"col\": 4}}, {\"id\": \"llw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Application\", \"col\": 4}}, {\"id\": \"llw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Active Loans\", \"col\": 4}}, {\"id\": \"llw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Record a Payment\", \"col\": 4}}, {\"id\": \"llw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"llw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Lend Disbursements\", \"col\": 8}}, {\"id\": \"llw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Lend Loans by Class\", \"col\": 4}}, {\"id\": \"llw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Lend Collections\", \"col\": 8}}, {\"id\": \"llw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Lend Applications by Status\", \"col\": 4}}, {\"id\": \"llw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"llw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"llw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Borrowers\", \"col\": 4}}, {\"id\": \"llw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Origination\", \"col\": 4}}, {\"id\": \"llw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Servicing\", \"col\": 4}}, {\"id\": \"llw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Risk and Collections\", \"col\": 4}}, {\"id\": \"llw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"llw0000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-05 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "money-coins-1",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "LoanLedger",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Borrowers",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Borrower",
+   "link_count": 0,
+   "link_to": "Lend Borrower",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Group",
+   "link_count": 0,
+   "link_to": "Lend Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Collateral",
+   "link_count": 0,
+   "link_to": "Lend Collateral",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Origination",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Calculator",
+   "link_count": 0,
+   "link_to": "loan-calculator",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Application",
+   "link_count": 0,
+   "link_to": "Lend Application",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Servicing",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cockpit",
+   "link_count": 0,
+   "link_to": "lending-cockpit",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Loan",
+   "link_count": 0,
+   "link_to": "Lend Loan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Disbursement",
+   "link_count": 0,
+   "link_to": "Lend Disbursement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Repayment",
+   "link_count": 0,
+   "link_to": "Lend Repayment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Restructure",
+   "link_count": 0,
+   "link_to": "Lend Restructure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Accrual Run",
+   "link_count": 0,
+   "link_to": "Lend Accrual Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Risk and Collections",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Collections Queue",
+   "link_count": 0,
+   "link_to": "collections-queue",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Collection Action",
+   "link_count": 0,
+   "link_to": "Lend Collection Action",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Penalty Waiver",
+   "link_count": 0,
+   "link_to": "Lend Penalty Waiver",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Provision Run",
+   "link_count": 0,
+   "link_to": "Lend Provision Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Write Off",
+   "link_count": 0,
+   "link_to": "Lend Write Off",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Classification Log",
+   "link_count": 0,
+   "link_to": "Lend Classification Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Portfolio Summary",
+   "link_count": 0,
+   "link_to": "Lend Portfolio Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Portfolio at Risk",
+   "link_count": 0,
+   "link_to": "Lend Portfolio at Risk",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Due List",
+   "link_count": 0,
+   "link_to": "Lend Due List",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Collection Efficiency",
+   "link_count": 0,
+   "link_to": "Lend Collection Efficiency",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Disbursement Register",
+   "link_count": 0,
+   "link_to": "Lend Disbursement Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Repayment Register",
+   "link_count": 0,
+   "link_to": "Lend Repayment Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Loan Statement",
+   "link_count": 0,
+   "link_to": "Lend Loan Statement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend NPA Movement",
+   "link_count": 0,
+   "link_to": "Lend NPA Movement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Provision Summary",
+   "link_count": 0,
+   "link_to": "Lend Provision Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lend Application Funnel",
+   "link_count": 0,
+   "link_to": "Lend Application Funnel",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "LoanLedger Settings",
+   "link_count": 0,
+   "link_to": "LoanLedger Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Product",
+   "link_count": 0,
+   "link_to": "Lend Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lend Credit Scorecard",
+   "link_count": 0,
+   "link_to": "Lend Credit Scorecard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Servicing",
+ "name": "LoanLedger",
+ "number_cards": [
+  {
+   "label": "Lend Active Loans",
+   "number_card_name": "Lend Active Loans"
+  },
+  {
+   "label": "Lend Portfolio Outstanding",
+   "number_card_name": "Lend Portfolio Outstanding"
+  },
+  {
+   "label": "Lend Overdue Amount",
+   "number_card_name": "Lend Overdue Amount"
+  },
+  {
+   "label": "Lend Loans over 30 Days Late",
+   "number_card_name": "Lend Loans over 30 Days Late"
+  },
+  {
+   "label": "Lend Non-Performing Loans",
+   "number_card_name": "Lend Non-Performing Loans"
+  },
+  {
+   "label": "Lend Applications to Decide",
+   "number_card_name": "Lend Applications to Decide"
+  },
+  {
+   "label": "Lend Disbursed This Month",
+   "number_card_name": "Lend Disbursed This Month"
+  },
+  {
+   "label": "Lend Collected This Month",
+   "number_card_name": "Lend Collected This Month"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Lending Manager"
+  },
+  {
+   "role": "Loan Officer"
+  },
+  {
+   "role": "Credit Analyst"
+  },
+  {
+   "role": "Collections Officer"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "sequence_id": 20.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Cockpit",
+   "link_to": "lending-cockpit",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Collections Queue",
+   "link_to": "collections-queue",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Loan Calculator",
+   "link_to": "loan-calculator",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "New",
+   "label": "New Application",
+   "link_to": "Lend Application",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Active Loans",
+   "link_to": "Lend Loan",
+   "stats_filter": "[[\"Lend Loan\", \"status\", \"=\", \"Active\"]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "New",
+   "label": "Record a Payment",
+   "link_to": "Lend Repayment",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "LoanLedger"
+}

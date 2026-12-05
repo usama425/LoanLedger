@@ -1,0 +1,16 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Your lending morning digest.") }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Active loans") }}</td><td><b>{{ f.active }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Outstanding") }}</td><td><b>{{ frappe.utils.fmt_money(f.outstanding) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Over 30 days past due") }}</td><td><b>{{ frappe.utils.fmt_money(f.par30) }}</b>{% if f.outstanding %} ({{ "%.1f"|format(f.par30 / f.outstanding * 100) }}%){% endif %}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Non-performing loans") }}</td><td><b>{{ f.npa }}</b>{% if f.new_npa %} <span style="color: #c92a2a;">({{ _("{0} new today").format(f.new_npa) }})</span>{% endif %}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Due today") }}</td><td><b>{{ frappe.utils.fmt_money(f.due_today) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Collected yesterday") }}</td><td><b>{{ frappe.utils.fmt_money(f.collected) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Disbursed yesterday") }}</td><td><b>{{ frappe.utils.fmt_money(f.disbursed) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Applications to decide") }}</td><td><b>{{ f.applications }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Sanctioned, not yet disbursed") }}</td><td><b>{{ f.to_disburse }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Promises to pay broken yesterday") }}</td><td><b>{{ f.broken_promises }}</b></td></tr>
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the workspace") }}</a></p>
+</div>

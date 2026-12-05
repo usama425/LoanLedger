@@ -1,0 +1,348 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "company",
+  "customer_group",
+  "territory",
+  "column_break_3",
+  "default_scorecard",
+  "move_off_holidays",
+  "dpd_tolerance",
+  "section_break_4",
+  "approval_limits",
+  "four_eyes",
+  "tab_break_5",
+  "section_break_6",
+  "disbursement_account",
+  "collection_account",
+  "cost_center",
+  "column_break_7",
+  "provision_expense_account",
+  "loan_loss_provision_account",
+  "write_off_account",
+  "recovery_income_account",
+  "tab_break_8",
+  "section_break_9",
+  "classification_rules",
+  "column_break_10",
+  "reverse_interest_on_npa",
+  "provision_net_of_collateral",
+  "monthly_provisioning",
+  "tab_break_11",
+  "section_break_12",
+  "portal_applications",
+  "portal_intro",
+  "section_break_13",
+  "reminder_days",
+  "overdue_notice_every",
+  "column_break_14",
+  "daily_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group for Borrowers",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory for Borrowers",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_scorecard",
+   "fieldtype": "Link",
+   "label": "Default Credit Scorecard",
+   "options": "Lend Credit Scorecard"
+  },
+  {
+   "default": "1",
+   "fieldname": "move_off_holidays",
+   "fieldtype": "Check",
+   "label": "Move Due Dates off the Company's Holidays"
+  },
+  {
+   "default": "1",
+   "description": "Arrears smaller than this don't make a loan overdue.",
+   "fieldname": "dpd_tolerance",
+   "fieldtype": "Currency",
+   "label": "Ignore Arrears Below"
+  },
+  {
+   "description": "Who can approve how much. An application needs an approver whose limit covers the amount.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Approvals"
+  },
+  {
+   "fieldname": "approval_limits",
+   "fieldtype": "Table",
+   "label": "Approval Limits",
+   "options": "Lend Approval Limit"
+  },
+  {
+   "default": "1",
+   "fieldname": "four_eyes",
+   "fieldtype": "Check",
+   "label": "The Approver Can't Be the Appraiser"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Accounts"
+  },
+  {
+   "description": "Defaults for disbursements and collections. Use Set Up Accounts to create the accounts LoanLedger needs.",
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Money In and Out"
+  },
+  {
+   "fieldname": "disbursement_account",
+   "fieldtype": "Link",
+   "label": "Disburse From",
+   "options": "Account"
+  },
+  {
+   "fieldname": "collection_account",
+   "fieldtype": "Link",
+   "label": "Collect Into",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "provision_expense_account",
+   "fieldtype": "Link",
+   "label": "Loan Loss Provision Expense",
+   "options": "Account"
+  },
+  {
+   "fieldname": "loan_loss_provision_account",
+   "fieldtype": "Link",
+   "label": "Provision for Loan Losses",
+   "options": "Account"
+  },
+  {
+   "fieldname": "write_off_account",
+   "fieldtype": "Link",
+   "label": "Bad Debts Written Off",
+   "options": "Account"
+  },
+  {
+   "fieldname": "recovery_income_account",
+   "fieldtype": "Link",
+   "label": "Recoveries of Written-Off Loans",
+   "options": "Account"
+  },
+  {
+   "fieldname": "tab_break_8",
+   "fieldtype": "Tab Break",
+   "label": "Risk"
+  },
+  {
+   "description": "Loans move between classes by days past due. A non-performing loan returns to a performing class only when every arrear is paid.",
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Asset Classification"
+  },
+  {
+   "fieldname": "classification_rules",
+   "fieldtype": "Table",
+   "label": "Classes",
+   "options": "Lend Classification Rule"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "reverse_interest_on_npa",
+   "fieldtype": "Check",
+   "label": "Reverse Unpaid Accrued Interest When a Loan Becomes Non-Performing"
+  },
+  {
+   "fieldname": "provision_net_of_collateral",
+   "fieldtype": "Check",
+   "label": "Provide Only for the Part Not Covered by Collateral"
+  },
+  {
+   "default": "1",
+   "fieldname": "monthly_provisioning",
+   "fieldtype": "Check",
+   "label": "Book Provisions Automatically Every Month"
+  },
+  {
+   "fieldname": "tab_break_11",
+   "fieldtype": "Tab Break",
+   "label": "Borrowers"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "portal_applications",
+   "fieldtype": "Check",
+   "label": "Borrowers Can Apply on the Portal"
+  },
+  {
+   "fieldname": "portal_intro",
+   "fieldtype": "Text Editor",
+   "label": "Application Page Introduction"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "default": "3",
+   "fieldname": "reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind Borrowers Before a Due Date (Days)"
+  },
+  {
+   "default": "7",
+   "fieldname": "overdue_notice_every",
+   "fieldtype": "Int",
+   "label": "Send Overdue Notices Every (Days)"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Morning Digest for Lending Managers"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Setup",
+ "name": "LoanLedger Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Collections Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,33 @@
+{
+ "content": null,
+ "creation": "2026-12-05 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "list",
+ "idx": 0,
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Risk",
+ "name": "collections-queue",
+ "owner": "Administrator",
+ "page_name": "collections-queue",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Lending Manager"
+  },
+  {
+   "role": "Loan Officer"
+  },
+  {
+   "role": "Collections Officer"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Collections Queue"
+}

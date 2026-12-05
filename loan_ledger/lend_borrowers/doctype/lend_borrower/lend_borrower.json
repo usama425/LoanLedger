@@ -1,0 +1,474 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "borrower_type",
+  "borrower_name",
+  "status",
+  "kyc_status",
+  "column_break_2",
+  "image",
+  "customer",
+  "user",
+  "branch",
+  "loan_officer",
+  "lending_group",
+  "section_break_3",
+  "date_of_birth",
+  "gender",
+  "national_id",
+  "column_break_4",
+  "mobile_no",
+  "email_id",
+  "section_break_5",
+  "address_line",
+  "column_break_6",
+  "city",
+  "country",
+  "tab_break_7",
+  "section_break_8",
+  "occupation",
+  "employer",
+  "employment_years",
+  "column_break_9",
+  "monthly_income",
+  "monthly_expenses",
+  "other_debt_payments",
+  "section_break_10",
+  "bank_name",
+  "column_break_11",
+  "bank_account_no",
+  "section_break_12",
+  "documents",
+  "tab_break_13",
+  "section_break_14",
+  "active_loans",
+  "total_borrowed",
+  "outstanding",
+  "column_break_15",
+  "on_time_share",
+  "worst_dpd",
+  "last_score",
+  "risk_grade",
+  "section_break_16",
+  "blacklist_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Profile"
+  },
+  {
+   "default": "BRW-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "BRW-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Individual",
+   "fieldname": "borrower_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Borrower Type",
+   "options": "Individual\nBusiness"
+  },
+  {
+   "bold": 1,
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nBlacklisted\nInactive"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "kyc_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Identity Check",
+   "options": "Pending\nVerified\nRejected"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Photo"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "no_copy": 1,
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Portal User",
+   "no_copy": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "loan_officer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Loan Officer",
+   "options": "User"
+  },
+  {
+   "fieldname": "lending_group",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Lending Group",
+   "options": "Lend Group"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Personal Details"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth / Founded"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "national_id",
+   "fieldtype": "Data",
+   "label": "National ID / Registration No",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile",
+   "options": "Phone",
+   "search_index": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Address"
+  },
+  {
+   "fieldname": "address_line",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City / Village"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Finances"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Income"
+  },
+  {
+   "fieldname": "occupation",
+   "fieldtype": "Data",
+   "label": "Occupation / Business"
+  },
+  {
+   "fieldname": "employer",
+   "fieldtype": "Data",
+   "label": "Employer / Business Name"
+  },
+  {
+   "fieldname": "employment_years",
+   "fieldtype": "Float",
+   "label": "Years in Business or Employment"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "monthly_income",
+   "fieldtype": "Currency",
+   "label": "Monthly Income"
+  },
+  {
+   "fieldname": "monthly_expenses",
+   "fieldtype": "Currency",
+   "label": "Monthly Household Expenses"
+  },
+  {
+   "fieldname": "other_debt_payments",
+   "fieldtype": "Currency",
+   "label": "Other Loan Repayments a Month"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Bank Account"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_account_no",
+   "fieldtype": "Data",
+   "label": "Account Number"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Identity Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Lend Document"
+  },
+  {
+   "fieldname": "tab_break_13",
+   "fieldtype": "Tab Break",
+   "label": "Track Record"
+  },
+  {
+   "description": "Kept up to date by LoanLedger.",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "active_loans",
+   "fieldtype": "Int",
+   "label": "Active Loans",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_borrowed",
+   "fieldtype": "Currency",
+   "label": "Borrowed in Total",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding",
+   "fieldtype": "Currency",
+   "label": "Outstanding Principal",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "on_time_share",
+   "fieldtype": "Percent",
+   "label": "Instalments Paid on Time",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "worst_dpd",
+   "fieldtype": "Int",
+   "label": "Worst Days Past Due",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_score",
+   "fieldtype": "Percent",
+   "label": "Last Credit Score",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_grade",
+   "fieldtype": "Data",
+   "label": "Risk Grade",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break",
+   "label": "Blacklist"
+  },
+  {
+   "fieldname": "blacklist_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Borrowers",
+ "name": "Lend Borrower",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Collections Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "borrower_name,mobile_no,national_id",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "borrower_name",
+ "track_changes": 1
+}

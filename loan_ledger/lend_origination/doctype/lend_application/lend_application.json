@@ -1,0 +1,551 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-05 10:00:00.000000",
+ "default_print_format": "Lend Sanction Letter",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "borrower",
+  "borrower_name",
+  "product",
+  "company",
+  "currency",
+  "column_break_2",
+  "status",
+  "application_date",
+  "branch",
+  "loan_officer",
+  "source",
+  "section_break_3",
+  "amount",
+  "instalments",
+  "repayment_frequency",
+  "column_break_4",
+  "purpose",
+  "purpose_details",
+  "section_break_5",
+  "guarantors",
+  "section_break_6",
+  "collateral",
+  "section_break_7",
+  "documents",
+  "tab_break_8",
+  "section_break_9",
+  "bureau_score",
+  "monthly_instalment",
+  "column_break_10",
+  "debt_to_income",
+  "collateral_cover",
+  "max_affordable",
+  "section_break_11",
+  "score",
+  "risk_grade",
+  "recommendation",
+  "column_break_12",
+  "scorecard",
+  "scored_on",
+  "appraised_by",
+  "section_break_13",
+  "score_lines",
+  "appraisal_notes",
+  "tab_break_14",
+  "section_break_15",
+  "approved_amount",
+  "approved_instalments",
+  "column_break_16",
+  "approved_rate",
+  "grace_instalments",
+  "section_break_17",
+  "conditions",
+  "rejection_reason",
+  "column_break_18",
+  "decided_by",
+  "decided_on",
+  "loan"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Application"
+  },
+  {
+   "default": "APP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "APP-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "borrower",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Borrower",
+   "options": "Lend Borrower",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "borrower.borrower_name",
+   "fieldname": "borrower_name",
+   "fieldtype": "Data",
+   "label": "Borrower Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Product",
+   "options": "Lend Product",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "product.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "product.currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nSubmitted\nUnder Appraisal\nApproved\nRejected\nWithdrawn\nLoan Created",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Applied On"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "loan_officer",
+   "fieldtype": "Link",
+   "label": "Loan Officer",
+   "options": "User"
+  },
+  {
+   "default": "Branch",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Branch\nPortal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Request"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Requested",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "instalments",
+   "fieldtype": "Int",
+   "label": "Instalments",
+   "reqd": 1
+  },
+  {
+   "fieldname": "repayment_frequency",
+   "fieldtype": "Select",
+   "label": "Repayments",
+   "options": "Monthly\nWeekly\nFortnightly\nQuarterly\nHalf-Yearly\nYearly"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Business",
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "Business\nAgriculture\nEducation\nHousing\nHealth\nConsumption\nOther"
+  },
+  {
+   "fieldname": "purpose_details",
+   "fieldtype": "Small Text",
+   "label": "What the Money Is For"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Guarantors"
+  },
+  {
+   "fieldname": "guarantors",
+   "fieldtype": "Table",
+   "label": "Guarantors",
+   "options": "Lend Guarantor"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Collateral"
+  },
+  {
+   "fieldname": "collateral",
+   "fieldtype": "Table",
+   "label": "Collateral",
+   "options": "Lend Application Collateral"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Lend Document"
+  },
+  {
+   "fieldname": "tab_break_8",
+   "fieldtype": "Tab Break",
+   "label": "Appraisal"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Affordability"
+  },
+  {
+   "description": "From the credit bureau report, if there is one.",
+   "fieldname": "bureau_score",
+   "fieldtype": "Int",
+   "label": "Credit Bureau Score"
+  },
+  {
+   "fieldname": "monthly_instalment",
+   "fieldtype": "Currency",
+   "label": "Instalment a Month",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "debt_to_income",
+   "fieldtype": "Percent",
+   "label": "Debt-to-Income",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "collateral_cover",
+   "fieldtype": "Percent",
+   "label": "Collateral Cover",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_affordable",
+   "fieldtype": "Currency",
+   "label": "Largest Affordable Loan",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Credit Score"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Score",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "risk_grade",
+   "fieldtype": "Data",
+   "label": "Risk Grade",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "recommendation",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Recommendation",
+   "no_copy": 1,
+   "options": "\nApprove\nRefer\nDecline",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "scorecard",
+   "fieldtype": "Link",
+   "label": "Scorecard",
+   "no_copy": 1,
+   "options": "Lend Credit Scorecard",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scored_on",
+   "fieldtype": "Datetime",
+   "label": "Scored On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "appraised_by",
+   "fieldtype": "Link",
+   "label": "Appraised By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "score_lines",
+   "fieldtype": "Table",
+   "label": "Score Breakdown",
+   "options": "Lend Application Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "appraisal_notes",
+   "fieldtype": "Text Editor",
+   "label": "Appraisal Notes"
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Approved Terms"
+  },
+  {
+   "fieldname": "approved_amount",
+   "fieldtype": "Currency",
+   "label": "Approved Amount",
+   "no_copy": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "approved_instalments",
+   "fieldtype": "Int",
+   "label": "Approved Instalments",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_rate",
+   "fieldtype": "Percent",
+   "label": "Approved Rate (% a Year)",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "grace_instalments",
+   "fieldtype": "Int",
+   "label": "Interest-Only Instalments",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Small Text",
+   "label": "Conditions",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "Decided By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "loan",
+   "fieldtype": "Link",
+   "label": "Loan",
+   "no_copy": 1,
+   "options": "Lend Loan",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Origination",
+ "name": "Lend Application",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lending Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Loan Officer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Credit Analyst",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Collections Officer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "borrower,product,status",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "borrower_name",
+ "track_changes": 1
+}

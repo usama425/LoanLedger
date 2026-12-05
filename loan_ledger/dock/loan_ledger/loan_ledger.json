@@ -1,0 +1,55 @@
+{
+ "app": "loan_ledger",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "Lend Servicing",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "file-text",
+   "link_to": "Lend Origination",
+   "link_type": "Sidebar",
+   "title": "Origination"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users",
+   "link_to": "Lend Borrowers",
+   "link_type": "Sidebar",
+   "title": "Borrowers"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shield",
+   "link_to": "Lend Risk",
+   "link_type": "Sidebar",
+   "title": "Risk"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Lend Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "loan_ledger",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

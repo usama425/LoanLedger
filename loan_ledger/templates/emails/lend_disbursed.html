@@ -1,0 +1,13 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format(loan.borrower_name|e) }}</p>
+	<p>{{ _("Your loan {0} has been paid out.").format(loan.name) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Loan") }}</td><td>{{ frappe.utils.fmt_money(disbursement.amount, currency=loan.currency) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Fees deducted") }}</td><td>{{ frappe.utils.fmt_money(disbursement.fees, currency=loan.currency) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Paid to you") }}</td><td><b>{{ frappe.utils.fmt_money(disbursement.net_amount, currency=loan.currency) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Instalment") }}</td><td>{{ frappe.utils.fmt_money(loan.instalment_amount, currency=loan.currency) }} · {{ _(loan.repayment_frequency) }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("First due on") }}</td><td>{{ frappe.format_date(loan.schedule[0].due_date) if loan.schedule else "" }}</td></tr>
+	</table>
+	<p>{{ _("Your repayment schedule is attached. Paying on time keeps penalties away and helps you borrow more next time.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View your loan") }}</a></p>
+</div>

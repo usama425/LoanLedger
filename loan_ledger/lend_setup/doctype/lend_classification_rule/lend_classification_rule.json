@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "classification",
+  "from_days",
+  "is_npa",
+  "provision_percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "classification",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "From Days Past Due"
+  },
+  {
+   "fieldname": "is_npa",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Non-Performing"
+  },
+  {
+   "fieldname": "provision_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Provision (%)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Lend Setup",
+ "name": "Lend Classification Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
