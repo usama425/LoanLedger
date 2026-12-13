@@ -29,7 +29,7 @@ def charge_penalties(loan, today=None) -> float:
 	for r in loan.schedule:
 		due = getdate(r.due_date)
 		row = dict(r.as_dict(), due_date=due)
-		if due >= today or calc.row_status(row, today) not in ("Overdue",):
+		if due >= today or calc.row_status(row, today) != "Overdue":
 			continue
 		days = calc.penalty_days(
 			due, getdate(r.penalty_upto) if r.penalty_upto else None, today, loan.penalty_grace_days
