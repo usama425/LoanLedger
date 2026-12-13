@@ -136,10 +136,7 @@ def build_schedule(
 	rows, balance = [], principal
 	for k in range(n):
 		last = k == n - 1
-		if method == FLAT:
-			interest = flat_interest[k]
-		else:
-			interest = money(balance * rate, precision)
+		interest = flat_interest[k] if method == FLAT else money(balance * rate, precision)
 		if k < grace or (method == BULLET and not last):
 			part = 0.0
 		elif last:
