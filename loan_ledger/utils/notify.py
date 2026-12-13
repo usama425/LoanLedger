@@ -1,5 +1,7 @@
 """Desk notifications, live updates for LoanLedger's pages, and finding the people to tell."""
 
+import contextlib
+
 import frappe
 
 from loan_ledger.utils.roles import MANAGER, OFFICER
@@ -7,10 +9,8 @@ from loan_ledger.utils.roles import MANAGER, OFFICER
 
 def publish(kind: str, **data) -> None:
 	"""Tell open LoanLedger pages that something changed; they reload what they show."""
-	try:
+	with contextlib.suppress(Exception):
 		frappe.publish_realtime("lend_update", {"kind": kind, **data}, after_commit=True)
-	except Exception:
-		pass
 
 
 def users_with_roles(roles=(MANAGER, OFFICER)) -> list[str]:
