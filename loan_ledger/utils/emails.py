@@ -30,10 +30,11 @@ def _send(
 			attachments=attachments,
 			delayed=True,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title=f"LoanLedger: could not send {template}")
 		return False
+	else:
+		return True
 
 
 def borrower_email(borrower: str) -> list[str]:
