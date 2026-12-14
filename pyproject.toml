@@ -12,6 +12,11 @@ dependencies = [
     # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 
+[project.urls]
+Homepage = "https://github.com/usama425/LoanLedger"
+Repository = "https://github.com/usama425/LoanLedger"
+Issues = "https://github.com/usama425/LoanLedger/issues"
+
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
